@@ -37,26 +37,34 @@ Notes on the data:
 
 ## Setup
 
-Requires **Python 3.11+**.
+Requires **Python 3.11+**. Installing the package puts a `dse-mcp` command on
+your path (and pulls in all dependencies).
 
 ```bash
-# 1. Get the code
-git clone https://github.com/<your-username>/dse-mcp.git
-cd dse-mcp
-
-# 2. Create and activate a virtual environment
+# Create and activate a virtual environment
 python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 
-# 3. Install pinned dependencies
-pip install -r requirements.txt
+# Install straight from GitHub …
+pip install "git+https://github.com/<your-username>/dse-mcp.git"
 
-# 4. (Optional) sanity-check that it talks to the DSE and starts over stdio
-python check.py                     # prints a live price + movers, or the fallback message
+# … or clone and install locally (use -e for an editable/dev install)
+git clone https://github.com/<your-username>/dse-mcp.git
+cd dse-mcp && pip install -e .
+```
+
+Once published to PyPI it's simply `pip install dse-mcp` (or, with no install at
+all, `uvx dse-mcp` / `pipx install dse-mcp`).
+
+Verify it works:
+
+```bash
+dse-mcp            # starts the stdio server (Ctrl-C to stop) — Claude launches this for you
+python check.py    # optional: prints a live price + movers, or the fallback message
 ```
 
 The server speaks MCP over **stdio**, so you normally don't run it by hand —
-Claude Desktop launches it for you using the config below.
+Claude Desktop launches the `dse-mcp` command for you using the config below.
 
 ---
 
@@ -64,23 +72,24 @@ Claude Desktop launches it for you using the config below.
 
 Add this to your **`claude_desktop_config.json`**:
 
+Because the package installs a `dse-mcp` command, the config is just one line —
+point `command` at the `dse-mcp` inside your venv:
+
 ```json
 {
   "mcpServers": {
     "dse-stock": {
-      "command": "/absolute/path/to/dse-mcp/.venv/bin/python",
-      "args": ["/absolute/path/to/dse-mcp/server.py"]
+      "command": "/absolute/path/to/.venv/bin/dse-mcp"
     }
   }
 }
 ```
 
-Replace `/absolute/path/to/dse-mcp` with where you cloned the repo. Point
-`command` at the Python **inside this project's `.venv`** (so the dependencies
-are on its path) and `args` at the absolute path to `server.py`. On **Windows**
-use the venv interpreter at `...\.venv\Scripts\python.exe` and a path like
-`C:\\Users\\you\\dse-mcp\\server.py` (escape backslashes in JSON). Tip: run
-`pwd` (macOS/Linux) or `cd` (Windows) in the repo folder to get the absolute path.
+Replace `/absolute/path/to/.venv` with your venv (run `which dse-mcp` with it
+activated to get the exact path). On **Windows** it's
+`...\.venv\Scripts\dse-mcp.exe` (escape backslashes in JSON). If you installed it
+globally with **pipx**, `"command": "dse-mcp"` alone works; once it's on PyPI,
+`"command": "uvx", "args": ["dse-mcp"]` runs it with no install at all.
 
 **Where `claude_desktop_config.json` lives:**
 
@@ -117,15 +126,20 @@ to 2025-03-31"* or *"List the 5 most actively traded stocks today."*
 ## Project layout
 
 ```text
-server.py                    # FastMCP server: the 5 tools + error handling (stdio)
-data.py                      # all bdshare interaction, TTL cache, normalisation
+dse_mcp/
+  __init__.py                # package version
+  __main__.py                # enables `python -m dse_mcp`
+  server.py                  # FastMCP server: the 5 tools + error handling (stdio)
+  data.py                    # all bdshare interaction, TTL cache, normalisation
 check.py                     # standalone smoke test (no MCP client needed)
-requirements.txt             # pinned dependencies
+pyproject.toml               # packaging + the `dse-mcp` console-script entry point
+requirements.txt             # exact pinned versions for reproducible dev installs
 claude_desktop_config.json   # ready-to-copy registration snippet
+LICENSE
 README.md
 ```
 
-To swap the data source later, reimplement the functions in `data.py`
+To swap the data source later, reimplement the functions in `dse_mcp/data.py`
 (`get_price`, `get_all_prices`, `get_market_movers`, `get_historical`,
 `get_market_status`) — `server.py` never imports `bdshare` directly.
 

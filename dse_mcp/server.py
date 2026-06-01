@@ -27,8 +27,8 @@ from typing import Any
 import anyio
 from mcp.server.fastmcp import FastMCP
 
-import data
-from data import DSEDataError
+from . import data
+from .data import DSEDataError
 
 mcp = FastMCP(
     "dse-stock",
@@ -147,6 +147,14 @@ async def get_market_status() -> dict[str, Any]:
     return await _run(data.get_market_status)
 
 
-if __name__ == "__main__":
+def main() -> None:
+    """Console-script entry point: serve the MCP tools over stdio.
+
+    Registered as ``dse-mcp`` in pyproject.toml, and used by ``python -m dse_mcp``.
+    """
     # Communicate with the MCP client (e.g. Claude Desktop) over stdio.
     mcp.run(transport="stdio")
+
+
+if __name__ == "__main__":
+    main()

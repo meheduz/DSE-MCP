@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dse-mcp"
+dynamic = ["version"]
+description = "MCP server exposing live Dhaka Stock Exchange (DSE) data to Claude Desktop"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "meheduz" }]
+keywords = [
+    "mcp",
+    "model-context-protocol",
+    "dse",
+    "dhaka-stock-exchange",
+    "claude",
+    "stocks",
+    "bangladesh",
+    "bdshare",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+
+# Runtime dependencies. bdshare transitively pulls pandas/requests/bs4/lxml/html5lib;
+# tzdata supplies the IANA database for the Asia/Dhaka market-hours check on Windows
+# and minimal images. requirements.txt holds the exact pinned versions for dev.
+dependencies = [
+    "mcp>=1.27.2",
+    "bdshare>=1.2.1",
+    "tzdata>=2024.1",
+]
+
+[project.scripts]
+dse-mcp = "dse_mcp.server:main"
+
+[project.urls]
+Homepage = "https://github.com/<your-username>/dse-mcp"
+Repository = "https://github.com/<your-username>/dse-mcp"
+Issues = "https://github.com/<your-username>/dse-mcp/issues"
+
+[tool.hatch.version]
+path = "dse_mcp/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["dse_mcp"]

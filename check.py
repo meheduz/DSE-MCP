@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import json
 
-import data
+from dse_mcp import data
 
 
 def show(title: str, value) -> None:
