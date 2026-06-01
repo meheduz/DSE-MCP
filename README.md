@@ -46,11 +46,11 @@ python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 
 # Install straight from GitHub …
-pip install "git+https://github.com/<your-username>/dse-mcp.git"
+pip install "git+https://github.com/meheduz/DSE-MCP.git"
 
 # … or clone and install locally (use -e for an editable/dev install)
-git clone https://github.com/<your-username>/dse-mcp.git
-cd dse-mcp && pip install -e .
+git clone https://github.com/meheduz/DSE-MCP.git
+cd DSE-MCP && pip install -e .
 ```
 
 Once published to PyPI it's simply `pip install dse-mcp` (or, with no install at

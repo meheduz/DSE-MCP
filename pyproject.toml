@@ -46,9 +46,9 @@ dependencies = [
 dse-mcp = "dse_mcp.server:main"
 
 [project.urls]
-Homepage = "https://github.com/<your-username>/dse-mcp"
-Repository = "https://github.com/<your-username>/dse-mcp"
-Issues = "https://github.com/<your-username>/dse-mcp/issues"
+Homepage = "https://github.com/meheduz/DSE-MCP"
+Repository = "https://github.com/meheduz/DSE-MCP"
+Issues = "https://github.com/meheduz/DSE-MCP/issues"
 
 [tool.hatch.version]
 path = "dse_mcp/__init__.py"
