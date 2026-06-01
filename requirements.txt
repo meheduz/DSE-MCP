@@ -1,0 +1,18 @@
+# DSE MCP server — pinned dependencies (verified working on Python 3.11–3.14).
+
+# MCP Python SDK (provides FastMCP).
+mcp==1.27.2
+
+# Dhaka Stock Exchange data source. All DSE access is wrapped in data.py.
+bdshare==1.2.1
+
+# --- bdshare's scraping stack, pinned for reproducible parsing behaviour ---
+pandas==3.0.3
+requests==2.34.2
+beautifulsoup4==4.14.3
+lxml==6.1.1
+html5lib==1.1
+
+# IANA timezone database for the Asia/Dhaka market-hours check.
+# Bundled with the OS on most Linux/macOS, but required on Windows and slim images.
+tzdata==2026.2

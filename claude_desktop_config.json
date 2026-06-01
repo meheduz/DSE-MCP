@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "dse-stock": {
+      "command": "/absolute/path/to/dse-mcp/.venv/bin/python",
+      "args": ["/absolute/path/to/dse-mcp/server.py"]
+    }
+  }
+}
