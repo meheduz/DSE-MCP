@@ -37,10 +37,13 @@ classifiers = [
 # tzdata supplies the IANA database for the Asia/Dhaka market-hours check on Windows
 # and minimal images. requirements.txt holds the exact pinned versions for dev.
 dependencies = [
-    "mcp>=1.27.2",
-    "bdshare>=1.2.1",
+    "mcp>=1.27.2,<2",
+    "bdshare>=1.2.1,<1.4",
     "tzdata>=2024.1",
 ]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
 
 [project.scripts]
 dse-mcp = "dse_mcp.server:main"
@@ -55,3 +58,6 @@ path = "dse_mcp/__init__.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["dse_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
