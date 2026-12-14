@@ -132,6 +132,7 @@ dse_mcp/
   server.py                  # FastMCP server: the 5 tools + error handling (stdio)
   data.py                    # all bdshare interaction, TTL cache, normalisation
 check.py                     # standalone smoke test (no MCP client needed)
+tests/                       # offline pytest suite (no network)
 pyproject.toml               # packaging + the `dse-mcp` console-script entry point
 requirements.txt             # exact pinned versions for reproducible dev installs
 claude_desktop_config.json   # ready-to-copy registration snippet
@@ -142,6 +143,17 @@ README.md
 To swap the data source later, reimplement the functions in `dse_mcp/data.py`
 (`get_price`, `get_all_prices`, `get_market_movers`, `get_historical`,
 `get_market_status`) — `server.py` never imports `bdshare` directly.
+
+### Running the tests
+
+The test suite stubs the DSE fetch, so it runs offline:
+
+```bash
+pip install -e ".[dev]"
+pytest
+```
+
+`check.py` is the live smoke test; it needs the DSE site to be reachable.
 
 ### Optional: marking holidays
 
